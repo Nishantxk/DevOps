@@ -1,0 +1,80 @@
+# GitLab CI/CD Pipeline for Python Application
+
+# Define stages in the pipeline
+stages:
+  - build
+  - test
+  - deploy
+
+# Define variables
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+# Cache pip packages
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+# Build stage - Install dependencies
+build:
+  stage: build
+  image: python:3.11
+  script:
+    - echo "Installing dependencies..."
+    - python --version
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - echo "Build completed successfully!"
+  artifacts:
+    paths:
+      - requirements.txt
+    expire_in: 1 hour
+
+# Test stage - Run unit tests
+test:
+  stage: test
+  image: python:3.11
+  dependencies:
+    - build
+  script:
+    - echo "Running tests..."
+    - pip install -r requirements.txt
+    - python -m pytest tests/ -v
+    - python -m pytest tests/ --cov=src --cov-report=term
+    - echo "Tests completed successfully!"
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+
+# Run the application
+run_app:
+  stage: test
+  image: python:3.11
+  dependencies:
+    - build
+  script:
+    - echo "Running the calculator application..."
+    - pip install -r requirements.txt
+    - python src/calculator.py
+    - echo "Application executed successfully!"
+
+# Code quality check (optional)
+code_quality:
+  stage: test
+  image: python:3.11
+  allow_failure: true
+  script:
+    - pip install pylint
+    - pylint src/ --exit-zero || true
+    - echo "Code quality check completed!"
+
+# Deploy stage (simulation)
+deploy:
+  stage: deploy
+  image: python:3.11
+  script:
+    - echo "Deploying application..."
+    - echo "Application deployed to production!"
+  only:
+    - main
+    - master
+  when: manual
