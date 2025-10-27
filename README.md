@@ -234,9 +234,9 @@ git push origin --delete branch-name
 
 ---
 
-## 🤝 Contributing
+## 🤝 Collaboration
 
-This is a learning project, but suggestions and improvements are welcome!
+This project demonstrates Git collaboration workflows including:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/improvement`)
@@ -263,19 +263,8 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-## 🌟 Show Your Support
-
-If you found this project helpful, please give it a ⭐️!
-
----
-
 ## 📞 Contact
 
 - **GitHub**: [@Nishantxk](https://github.com/Nishantxk)
 - **Email**: nishantkasture777@gmail.com
-
----
-
-<div align="center">
-  <sub>Built with ❤️ for DevOps Learning</sub>
 </div>

@@ -136,8 +136,8 @@ The `.gitlab-ci.yml` file is already in the project, so:
 
 1. GitLab will automatically detect it
 2. Go to "CI/CD" → "Pipelines"
-3. Your first pipeline should start automatically!
-4. Watch it build, test, and deploy 🎉
+3. Your first pipeline should start automatically
+4. Monitor the build, test, and deploy stages
 
 ---
 
@@ -225,18 +225,10 @@ And it will showcase:
 
 ---
 
-## 🎉 You're Done!
+## Setup Complete
 
-Once pushed, share your repository:
-- Add it to your resume
-- Share on LinkedIn
-- Include in your portfolio
-- Show to potential employers
+Once pushed, the repository will be available at:
 
 **Repository URL**: https://github.com/Nishantxk/Devops
 
 ---
-
-<div align="center">
-  <sub>Happy Coding! 🚀</sub>
-</div>
