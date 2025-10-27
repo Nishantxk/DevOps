@@ -20,5 +20,6 @@ Simple calculator application with unit tests for CI/CD demonstration.
 4. Run tests: `python -m pytest tests/`
 
 ## Lab Completed By
-Student Name: [Your Name]
+Student Name: Nishant Kasture
+Email: nishantkasture777@gmail.com
 Date: October 27, 2025
