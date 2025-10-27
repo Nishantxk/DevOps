@@ -16,6 +16,9 @@ class Calculator:
     
     def multiply(self, a, b):
         """Multiply two numbers"""
+        # Enhanced multiply function with type checking
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+            raise TypeError("Both arguments must be numbers")
         return a * b
     
     def divide(self, a, b):
